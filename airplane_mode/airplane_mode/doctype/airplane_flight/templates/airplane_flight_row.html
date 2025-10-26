@@ -1,0 +1,32 @@
+<div class="" style="background: #ffffff;">
+	<div class="p-4 border rounded-3" style="border-radius: 16px; background-color: #ffffff;">
+		<!-- airline -->
+		{% set airplane = frappe.get_doc("Airplane", doc.airplane, fields=["airline"]) %}
+		<h5 class="fs-5 fw-bold">{{ airplane.airline }}</h5>
+		<!-- flight airport information -->
+		<p style="color: #363636;">
+			<span style="color: #4e4d4d;">{{ doc.source_airport_code }}</span>
+			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#363636" class="bi bi-arrow-right-short"
+				viewBox="0 0 16 16">
+				<path fill-rule="evenodd"
+					d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8" />
+			</svg>
+			<span style="color: #4e4d4d;">{{ doc.destination_airport_code }}</span>
+		</p>
+		<!-- flight time information -->
+		<p>
+
+			<span class="fw-bold fs-5" style="font-weight: 700;">
+				{{ frappe.utils.format_date(doc.date_of_departure, "d MMMM, YYYY") }}
+			</span> |
+			<span class="fs-5">{{ doc.time_of_departure }}</span> |
+			<span class="fs-5">{{ frappe.format(doc.duration, {
+				"fieldtype": "Duration"
+				}) }}</span>
+		</p>
+		<a class="btn btn-link text-info p-0" href="/{{ doc.route |e }}">View Flight</a>
+	</div>
+
+
+</div>
+<!-- this is a sample default list template -->
