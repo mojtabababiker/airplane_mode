@@ -16,7 +16,7 @@ class AirplaneTicket(Document):
     def validate(self):
         """Calculate the total amount of the ticket based on the flight fees and the total add_ons utilities"""
         # filter add_ons to remove duplicates
-        unique_add_ons = {add_on.name: add_on for add_on in self.add_ons}.values()
+        unique_add_ons = {add_on.item: add_on for add_on in self.add_ons}.values()
 
         self.add_ons = list(unique_add_ons)
         total_add_ons_fees = 0

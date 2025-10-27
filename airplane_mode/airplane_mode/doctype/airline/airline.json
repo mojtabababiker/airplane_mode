@@ -8,7 +8,10 @@
  "field_order": [
   "founding_year",
   "customer_care_number",
-  "headquarters"
+  "headquarters",
+  "column_break_ssry",
+  "logo",
+  "about"
  ],
  "fields": [
   {
@@ -30,6 +33,20 @@
    "in_list_view": 1,
    "label": "Headquarters",
    "reqd": 1
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "column_break_ssry",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "about",
+   "fieldtype": "Markdown Editor",
+   "label": "About"
   }
  ],
  "grid_page_length": 50,
@@ -40,7 +57,7 @@
    "link_fieldname": "Airline"
   }
  ],
- "modified": "2025-10-21 12:34:31.460268",
+ "modified": "2025-10-27 01:57:36.840593",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airline",

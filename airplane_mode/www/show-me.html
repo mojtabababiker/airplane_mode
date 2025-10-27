@@ -1,3 +1,10 @@
-<div
-  style="width:40vw; height:auto; min-width:320px; min-height:200px; background-color: {{ frappe.form_dict.get('color') or 'black' }};">
+{% extends "templates/layout.html" %}
+
+{% block title %} Show Me Color {% endblock %}
+
+{% block page_content %}
+{% set bg_color = frappe.form_dict.get('color') or 'black' %}
+<div class="w-[420px] h-[230px]" style="background-color: {{ bg_color }};">
+  <!-- width:40vw; height:auto; min-width:320px; min-height:200px; -->
 </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+<header class="fixed z-50 top-0 w-screen min-h-8 flex items-center justify-center">
+  <div class="w-full max-w-6xl flex justify-between items-center py-3 px-4 mt-2 bg-lime-600 rounded-2xl">
+    <!-- logo -->
+    <a href="/" class="text-amber-50 h-auto text-lg font-black font-sans" aria-label="Home page link">
+      Moj Airlines
+    </a>
+
+    <!-- header nav menu -->
+    <nav class="flex gap-3 items-center justify-center flex-1 text-white font-semibold">
+      <a href="/" class="hover:text-amber-300">Home</a>
+      <a href="/about" class="hover:text-amber-300">About us</a>
+      <a href="/flights" class="hover:text-amber-300">Flights</a>
+    </nav>
+
+    <!-- CTA -->
+    <div class="flex gap-2">
+      {% if frappe.session.user != "Guest" %}
+      <a href="/profile/my-flights"
+        class="font-semibold border-2 border-amber-400 text-white px-3 py-1 rounded-xl hover:bg-amber-400 hover:text-slate-50 transition-colors ease-in-out">My
+        Flights</a>
+      {% else %}
+      <a href="/login"
+        class="font-semibold bg-amber-400 text-lime-900 px-3 py-1 rounded-xl hover:bg-amber-300 transition-colors ease-in-out">Login</a>
+      {% endif %}
+    </div>
+  </div>
+
+</header>

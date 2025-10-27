@@ -1,0 +1,149 @@
+{% extends "templates/layout.html" %}
+
+{% block title %}
+{{ frappe.session.user }} | Home
+{% endblock %}
+
+{% block page_content %}
+
+
+{% macro feature_card(icon, title) %}
+<div class="flex-1/4 min-w-[220px] flex flex-col gap-3 items-center justify-center">
+  <!-- icon -->
+  <div class="w-full">
+    <img src="{{ icon }}" alt="{{ title }}" class="w-full max-w-[86px] object-contain mx-auto" />
+  </div>
+
+  <!-- title -->
+  <h3 class="max-w-[220px] text-lg font-semibold text-lime-900 text-center">
+    {{ title }}
+  </h3>
+</div>
+{% endmacro %}
+
+{% macro airline_card(airline) %}
+<div
+  class="flex flex-col gap-3 w-full max-w-xs bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow ease-in-out">
+  <img src="{{ airline.logo }}" alt="{{ airline.name }}" class="w-full h-auto object-contain p-4" />
+  <div class="p-4">
+    <h3 class="text-xl font-bold text-lime-900 mb-2">{{ airline.name }}</h3>
+    <div class="text-lime-800 max-h-[320px]">{{ airline.about|safe }}</div>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro flight_card(flight) %}
+<div
+  class="flex flex-wrap gap-3 w-full max-w-xs bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow ease-in-out p-4">
+  <!-- Header -->
+  <div class="w-full flex flex-col gap-1">
+    <img src="{{ flight.airline_logo }}" alt="{{ flight.airline_name }}" class="w-16 h-auto object-contain text-xs" />
+    <h3 class="text-xl font-bold text-lime-900 mb-2">{{ flight.airline_name }}</h3>
+  </div>
+  <!-- Body  -->
+  <div class="text-zinc-700">
+    <p><strong>From:</strong> {{ flight.source_airport_code }}</p>
+    <p><strong>To:</strong> {{ flight.destination_airport_code }}</p>
+    <p><strong>Departure:</strong> {{ frappe.utils.format_date(flight.date_of_departure, "d MMMM, YYYY") }}</p>
+  </div>
+
+  <!-- Footer CTA -->
+  <div class="flex-1 w-full flex gap-3 items-center">
+
+    <!-- read now -->
+    <a href="{{ flight.route }}"
+      class="px-3 py-2 border-b rounded-xl border-lime-900 hover:bg-lime-200 transition-colors ease-in-out">Know
+      More</a>
+
+    <!-- Book Now -->
+    <a href="/ticket-booking-web-form/new?flight={{ flight.name }}"
+      class="px-3 py-2 bg-amber-400 text-lime-900 rounded-xl hover:bg-amber-300 transition-colors ease-in-out">
+      Book Now
+    </a>
+  </div>
+</div>
+{% endmacro %}
+
+<div class="w-full max-w-6xl flex flex-col items-center">
+  <!-- hero -->
+  <div class="relative w-full flex flex-row justify-start gap-5 py-6 px-4   rounded-2xl overflow-hidden">
+    <!-- overlay -->
+    <!-- <div class="absolute inset-0 bg-black/20" /> -->
+    <!-- content -->
+    <div class="relative z-10 flex flex-col  flex-1 min-w-xs px-4">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-amber-600">
+        Welcome to Mogo Airlines
+      </h1>
+      <p class="mt-4 text-lg md:text-xl lg:text-2xl font-medium text-lime-900 drop-shadow-md max-w-3xl">
+        Your trusted partner for seamless air travel experiences. Book your next flight with us and soar to new heights!
+      </p>
+      <a href="/flights"
+        class="w-fit mt-6 inline-block bg-amber-400 text-lime-900 font-semibold px-6 py-3 rounded-full hover:bg-amber-300 transition-colors ease-in-out drop-shadow-md">
+        Book a Flight
+      </a>
+    </div>
+
+    <!-- image -->
+    <div class="relative hidden md:block flex-1 max-w-lg">
+      <img
+        src="https://d1ss4nmhr4m5he.cloudfront.net/wp-content/uploads/sites/3/2023/03/04082726/first-business-trip-tips-unsmushed.jpg"
+        alt="" loading="lazy" class="w-auto h-full object-cover rounded-3xl" />
+    </div>
+
+  </div>
+
+  <!-- services -->
+  <div class="w-full flex flex-col items-center justify-between gap-16 py-7">
+    <!-- title -->
+    <div class="flex items-center justify-center w-full p-3 mx-3 rounded-3xl bg-lime-100">
+      <p class="text-lime-950 text-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+          class="inline-block -rotate-45 me-1.5 text-lime-700" viewBox="0 0 16 16">
+          <path
+            d="M6.428 1.151C6.708.591 7.213 0 8 0s1.292.592 1.572 1.151C9.861 1.73 10 2.431 10 3v3.691l5.17 2.585a1.5 1.5 0 0 1 .83 1.342V12a.5.5 0 0 1-.582.493l-5.507-.918-.375 2.253 1.318 1.318A.5.5 0 0 1 10.5 16h-5a.5.5 0 0 1-.354-.854l1.319-1.318-.376-2.253-5.507.918A.5.5 0 0 1 0 12v-1.382a1.5 1.5 0 0 1 .83-1.342L6 6.691V3c0-.568.14-1.271.428-1.849m.894.448C7.111 2.02 7 2.569 7 3v4a.5.5 0 0 1-.276.447l-5.448 2.724a.5.5 0 0 0-.276.447v.792l5.418-.903a.5.5 0 0 1 .575.41l.5 3a.5.5 0 0 1-.14.437L6.708 15h2.586l-.647-.646a.5.5 0 0 1-.14-.436l.5-3a.5.5 0 0 1 .576-.411L15 11.41v-.792a.5.5 0 0 0-.276-.447L9.276 7.447A.5.5 0 0 1 9 7V3c0-.432-.11-.979-.322-1.401C8.458 1.159 8.213 1 8 1s-.458.158-.678.599" />
+        </svg>
+        Book directly from your device to your destination with Mogo
+        Airlines.
+      </p>
+    </div>
+
+    <!-- features -->
+    <div class="w-full flex flex-wrap items-stretch justify-between">
+      {% for feature in features %}
+      {{ feature_card(feature.icon, feature.title) }}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- top airlines -->
+  <div class="w-full flex flex-col items-center gap-6 pb-12 mt-16">
+    <!-- title -->
+    <h2 class="self-start text-2xl md:text-3xl lg:text-4xl font-bold text-lime-900 max-w-[26ch]">
+      Top Airlines Around, Picked Just <span class="italic text-amber-700 font-extrabold">for You</span>
+    </h2>
+
+    <!-- airlines -->
+    <div class="w-full flex flex-wrap items-stretch justify-between gap-6">
+      {% for airline in top_airlines %}
+      {{ airline_card(airline) }}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- flights -->
+  <div class="w-full flex flex-col gap-4 mt-16">
+    <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold font-bold text-lime-900">Upcoming Flights</h3>
+    <p class="text-lime-800">Check out the latest flights available for booking.</p>
+    <div class="w-full flex flex-wrap items-stretch justify-between gap-6">
+      {% for flight in upcoming_flights %}
+      {{ flight_card(flight) }}
+      {% endfor %}
+    </div>
+
+    <a href="/flights"
+      class="self-center w-fit px-3 py-2 mt-10 bg-lime-950 text-white rounded-2xl hover:bg-lime-900 transition-colors ease-in-out">
+      View All Flights
+    </a>
+  </div>
+
+  {% endblock %}
