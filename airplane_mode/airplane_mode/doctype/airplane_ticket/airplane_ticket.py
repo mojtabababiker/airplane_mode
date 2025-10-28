@@ -38,7 +38,24 @@ class AirplaneTicket(Document):
         seat_letters = ["A", "B", "C", "D", "E"]
 
         # TODO: Improve to include the airplane seating capacity
+        flight = frappe.get_doc("Airplane Flight", self.flight)
+        airplane = frappe.get_doc("Airplane", flight.airplane)
+        airplane_capacity = airplane.capacity
+        flight_current_tickets = frappe.get_all(
+            "Airplane Ticket",
+            filters={"flight": self.flight},
+            fields=["seat"],
+        )
+
+        if len(flight_current_tickets) >= airplane_capacity:
+            frappe.throw(
+                "Number of tickets exceed the number of seats in the flight's airplane",
+                title="No Seats Available",
+            )
+            return
         # TODO: Avoid assigning already assigned seats
-        row_number = random.randint(1, 99)
+        row_number = random.randint(
+            1, (airplane_capacity // 4) + 1
+        )  # Assuming 4 seats per row
         seat_letter = random.choice(seat_letters)
         self.seat = f"{row_number}{seat_letter}"

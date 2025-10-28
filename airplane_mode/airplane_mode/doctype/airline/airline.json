@@ -9,6 +9,7 @@
   "founding_year",
   "customer_care_number",
   "headquarters",
+  "website",
   "column_break_ssry",
   "logo",
   "about"
@@ -47,6 +48,12 @@
    "fieldname": "about",
    "fieldtype": "Markdown Editor",
    "label": "About"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
   }
  ],
  "grid_page_length": 50,
@@ -57,7 +64,7 @@
    "link_fieldname": "Airline"
   }
  ],
- "modified": "2025-10-27 01:57:36.840593",
+ "modified": "2025-10-28 22:48:31.968621",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airline",

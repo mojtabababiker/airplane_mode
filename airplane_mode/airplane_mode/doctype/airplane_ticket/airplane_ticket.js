@@ -3,7 +3,40 @@
 
 frappe.ui.form.on("Airplane Ticket", {
 	refresh(frm) {
-		// frappe.show_alert(frm);
+		const setSeatDialog = new frappe.ui.Dialog({
+			title: "Select Seat",
+			fields: [
+				{
+					label: "Seat Number",
+					fieldname: "seat_number",
+					fieldtype: "Data",
+				},
+			],
+			size: "small",
+			primary_action_label: "Assign",
+			primary_action(values) {
+				const seatNumber = values.seat_number?.trim().toUpperCase();
+				// console.log(values);
+				if (!seatNumber || !/^\d{2}[A-E]$/.test(seatNumber)) {
+					frappe.throw(
+						`Seat Number Format Not Correct,\nfollowing the format: "21A" where 21 is the row number and A is the seat letter [A-E] typically`
+					);
+					return;
+				}
+				cur_frm.set_value("seat", seatNumber);
+				// frappe.msgprint(`Seat ${seatNumber} assigned successfully!`);
+				cur_frm.save();
+				setSeatDialog.hide();
+			},
+		});
+
+		frm.add_custom_button(
+			"Assign Seat",
+			() => {
+				setSeatDialog.show();
+			},
+			"Actions"
+		);
 	},
 
 	validate(frm) {
