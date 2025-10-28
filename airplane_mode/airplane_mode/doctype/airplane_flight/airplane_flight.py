@@ -1,7 +1,7 @@
 # Copyright (c) 2025, Mojtaba and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
 from frappe.website.website_generator import WebsiteGenerator
 from frappe.model.naming import getseries
 from frappe.utils import nowdate, formatdate
@@ -18,6 +18,16 @@ class AirplaneFlight(WebsiteGenerator):
     def before_submit(self):
         """Change the status of the airplane flight to completed"""
         self.status = "Completed"
+        # submit all the airplane tickets linked to this airplane flight -only the marked as boarded ones-
+        tickets = frappe.get_all(
+            "Airplane Ticket", filters={"flight": self.name, "status": "Boarded"}
+        )
+        try:
+            for ticket in tickets:
+                ticket_doc = frappe.get_doc("Airplane Ticket", ticket.name)
+                ticket_doc.submit()
+        except Exception as e:
+            frappe.throw(f"Error submitting airplane ticket {ticket.name}: {str(e)}")
 
     def get_duration(self):
         """Calculate the duration of the flight in hours and minutes."""
