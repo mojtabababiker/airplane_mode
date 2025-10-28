@@ -22,15 +22,14 @@
    "in_list_view": 1,
    "label": "Item",
    "options": "Airplane Ticket Add-on Type",
-   "reqd": 1,
-   "unique": 1
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-10-26 12:44:14.505569",
+ "modified": "2025-10-29 01:31:37.480061",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Ticket Add-on Item",
