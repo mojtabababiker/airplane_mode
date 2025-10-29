@@ -30,7 +30,17 @@ def execute(filters: dict | None = None):
         },
     }
 
-    return columns, data, "Revenue by Airline", chart
+    total_revenue_ = sum(d[1] for d in data)
+    report_summary = [
+        {
+            "label": _("Total Revenue"),
+            "value": total_revenue_,
+            "indicator": "green" if total_revenue_ >= 0 else "red",
+            "datatype": "Currency",
+        }
+    ]
+
+    return columns, data, None, chart, report_summary
 
 
 def get_columns() -> list[dict]:
@@ -44,11 +54,13 @@ def get_columns() -> list[dict]:
             "fieldname": "airline",
             "fieldtype": "Link",
             "options": "Airline",
+            "width": 240,
         },
         {
             "label": _("Revenue"),
             "fieldname": "revenue",
             "fieldtype": "Currency",
+            "width": 150,
         },
     ]
 
@@ -78,6 +90,7 @@ def get_data() -> list[list]:
         )
         .groupby(Airline.name)
         .orderby(Sum(AirplaneTicket.total_amount), order=Order.desc)
+        .orderby(Airline.name)
         .run(as_dict=True)
     )
 
@@ -85,6 +98,7 @@ def get_data() -> list[list]:
     rest_airlines = (
         frappe.qb.from_(Airline)
         .where(~Airline.name.isin([row.airline for row in data]))
+        .orderby(Airline.name)
         .select(Airline.name)
         .run(as_dict=True)
     )
