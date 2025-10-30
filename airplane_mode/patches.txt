@@ -5,3 +5,5 @@
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
 airplane_mode.airplane_mode.doctype.airplane_ticket.patches.populate_seats
+airplane_mode.airplane_mode.doctype.airplane_flight.patches.populate_gate_number
+airplane_mode.airplane_mode.doctype.airplane_ticket.patches.populate_gate_number

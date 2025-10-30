@@ -6,9 +6,9 @@
  "engine": "InnoDB",
  "field_order": [
   "amended_from",
+  "status",
   "airplane",
   "column_break_zzis",
-  "status",
   "is_published",
   "route",
   "airport_details_section",
@@ -21,7 +21,10 @@
   "date_of_departure",
   "duration",
   "column_break_nrwg",
-  "time_of_departure"
+  "time_of_departure",
+  "gate",
+  "section_break_cgml",
+  "crew_members"
  ],
  "fields": [
   {
@@ -132,6 +135,23 @@
    "fieldtype": "Data",
    "label": "Route",
    "reqd": 1
+  },
+  {
+   "fieldname": "gate",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Gate",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_cgml",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "crew_members",
+   "fieldtype": "Table",
+   "label": "Crew Members",
+   "options": "Flight Member"
   }
  ],
  "grid_page_length": 50,
@@ -145,7 +165,7 @@
    "link_fieldname": "Flight"
   }
  ],
- "modified": "2025-10-29 10:45:14.023924",
+ "modified": "2025-10-30 14:03:28.372392",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Flight",

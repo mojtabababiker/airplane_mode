@@ -12,6 +12,7 @@
   "column_break_dhuy",
   "flight",
   "seat",
+  "gate",
   "section_break_radg",
   "source_airport_code",
   "column_break_ztyr",
@@ -162,13 +163,19 @@
    "fieldtype": "Data",
    "label": "Seat",
    "read_only": 1
+  },
+  {
+   "fieldname": "gate",
+   "fieldtype": "Data",
+   "label": "Gate",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-10-29 10:49:08.659908",
+ "modified": "2025-10-29 15:18:49.070656",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Ticket",

@@ -30,10 +30,39 @@ frappe.ui.form.on("Airplane Ticket", {
 			},
 		});
 
+		const setGateDialog = new frappe.ui.Dialog({
+			title: "Select Gate",
+			fields: [
+				{
+					label: "Gate Number",
+					fieldname: "gate_number",
+					fieldtype: "Data",
+				},
+			],
+			size: "small",
+			primary_action_label: "Assign",
+			primary_action(values) {
+				const gateNumber = values.gate_number?.trim().toUpperCase();
+				// console.log(values);
+				cur_frm.set_value("gate", gateNumber);
+				frappe.msgprint(`Ticket assigned to Gate ${gateNumber} successfully!`);
+				cur_frm.save();
+				setGateDialog.hide();
+			},
+		});
+
 		frm.add_custom_button(
 			"Assign Seat",
 			() => {
 				setSeatDialog.show();
+			},
+			"Actions"
+		);
+
+		frm.add_custom_button(
+			"Assign Gate",
+			() => {
+				setGateDialog.show();
 			},
 			"Actions"
 		);

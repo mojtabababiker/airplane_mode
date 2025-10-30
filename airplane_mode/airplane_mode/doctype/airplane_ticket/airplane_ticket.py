@@ -32,6 +32,7 @@ class AirplaneTicket(Document):
         """Before inserting the document, set the Ticket Airplane Seat number randomly in the format:
         `21A` where 21 is the row number and A is the seat letter."""
         self.populate_seat_number()
+        self.populate_gate_number()
 
     def populate_seat_number(self):
         """Populate the seat number randomly. following the format: `21A` where 21 is the row number and A is the seat letter."""
@@ -59,3 +60,17 @@ class AirplaneTicket(Document):
         )  # Assuming 4 seats per row
         seat_letter = random.choice(seat_letters)
         self.seat = f"{row_number}{seat_letter}"
+
+    def populate_gate_number(self):
+        """Populate the gate number randomly. following the format: `G12` where G is the letter and 12 is the gate number."""
+        if self.gate:
+            return
+
+        flight_gate = frappe.get_value("Airplane Flight", self.flight, "gate")
+        if flight_gate:
+            self.gate = flight_gate
+            return
+
+        # Assign a random gate if not already assigned
+        gate_number = random.randint(1, 10)
+        self.gate = f"G{gate_number}"
