@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "creation": "2025-10-30 18:49:12.123087",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "legal_name",
+  "brand_name",
+  "is_active",
+  "column_break_uein",
+  "brand_logo",
+  "brief",
+  "contact_info_tab",
+  "company_email",
+  "column_break_nfno",
+  "company_phone",
+  "section_break_kukp",
+  "company_headquarter",
+  "company_persona_section",
+  "full_name",
+  "email",
+  "column_break_rbrz",
+  "id_scan",
+  "phone_number"
+ ],
+ "fields": [
+  {
+   "fieldname": "legal_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Legal Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  },
+  {
+   "fieldname": "column_break_uein",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "brand_logo",
+   "fieldtype": "Attach Image",
+   "label": "Brand Logo"
+  },
+  {
+   "fieldname": "brief",
+   "fieldtype": "Small Text",
+   "label": "Brief"
+  },
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "contact_info_tab",
+   "fieldtype": "Tab Break",
+   "label": "Contact Info"
+  },
+  {
+   "fieldname": "company_email",
+   "fieldtype": "Data",
+   "label": "Company Email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_phone",
+   "fieldtype": "Phone",
+   "label": "Company Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_nfno",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_headquarter",
+   "fieldtype": "Geolocation",
+   "label": "Company Headquarter ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_persona_section",
+   "fieldtype": "Section Break",
+   "label": "Company Persona"
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_rbrz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "id_scan",
+   "fieldtype": "Attach Image",
+   "label": "ID Scan"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Phone",
+   "label": "Phone Number"
+  },
+  {
+   "fieldname": "section_break_kukp",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-31 18:22:02.979305",
+ "modified_by": "Administrator",
+ "module": "Shops Management",
+ "name": "Tenant",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
