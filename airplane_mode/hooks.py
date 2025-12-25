@@ -5,6 +5,8 @@ app_description = "A simple app for managing flight ticket system, part of the F
 app_email = "mojmohammad98@gmail.com"
 app_license = "mit"
 
+fixtures = ["Shop Types"]
+
 # Apps
 # ------------------
 
@@ -244,4 +246,3 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-
